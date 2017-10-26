@@ -3,7 +3,8 @@ The hps-mc toolkit has a built-in interface to the Ganga job toolkit, which allo
 hps-mc includes a workflow script for automatically adding jobs to Ganga.
 
 ```
-python hps-mc/python/hpsmc/workflow.py -j 1 -n 10 -w ap -g -d workdir -u -p 6 ap_job.py job.json
+python hps-mc/python/hpsmc/workflow.py -j 1 -n 10 -w ap -g \
+    -d workdir -u -p 6 ap_job.py job.json
 ```
 
 Script arguments from the above example:
