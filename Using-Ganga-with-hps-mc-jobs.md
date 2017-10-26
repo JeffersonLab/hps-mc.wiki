@@ -43,7 +43,7 @@ ganga> jobs.submit()
 
 Sophisticated job manipulation can now be performed using interactive Python commands or the Ganga shell commands.
 
-For example, see these (http://ganga.readthedocs.io/en/latest/UserGuide/JobManipulation.html)[docs] on how to select jobs by id, status, etc.
+For example, see these [http://ganga.readthedocs.io/en/latest/UserGuide/JobManipulation.html](docs) on how to select jobs by id, status, etc.
 
 Once the jobs are launched, they will be in the LSF system and you may still issue LSF commands like 'bsub' directly from your shell, and Ganga will automatically see the changes.
 
