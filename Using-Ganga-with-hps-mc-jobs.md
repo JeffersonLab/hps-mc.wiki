@@ -2,7 +2,9 @@ The hps-mc toolkit has a built-in interface to the Ganga job toolkit, which allo
 
 hps-mc includes a workflow script for automatically adding jobs to Ganga.
 
+```
 python hps-mc/python/hpsmc/workflow.py -j 1 -n 10 -w ap -g -d workdir -u -p 6 ap_job.py job.json
+```
 
 Script arguments from the above example:
 
@@ -24,18 +26,22 @@ To use the Ganga, interface you need to have it installed in the Python installa
 
 You can setup a pre-installed python at SLAC using this command:
 
+```
 . /nfs/slac/g/hps/hps_soft/conda/setup.sh
+```
 
 Now, in a shell type ‘ganga’ which opens the special command shell:
 
-All of your ‘new’ jobs can now be submitted using a simple command like this:
+Type 'jobs' in this shell to see all the jobs in your Ganga repo and their statuses.
 
+All of your jobs that were just created should have a status of ‘new’ and can be submitted using a simple command like this:
+
+```
 ganga> jobs.submit()
+```
 
-Sophisticated job manipulation can now be performed using interactive Python commands.
+Sophisticated job manipulation can now be performed using interactive Python commands or the Ganga shell commands.
 
-For example, see these docs on how to select jobs by id, status, etc.
+For example, see these (http://ganga.readthedocs.io/en/latest/UserGuide/JobManipulation.html)[docs] on how to select jobs by id, status, etc.
 
-http://ganga.readthedocs.io/en/latest/UserGuide/JobManipulation.html
-
-Questions about this interface or simple usage of Ganga can be posted to the #software channel in the HPS Slack or emailed to the hps software mailing list.
+Questions about this interface or simple usage of Ganga can be posted to the #software channel in the HPS Slack or emailed to the hps software mailing list (the bug tracker of this project is an okay place to post technical questions/comments as well).
