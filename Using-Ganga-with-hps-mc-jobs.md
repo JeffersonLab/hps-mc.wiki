@@ -9,15 +9,15 @@ python hps-mc/python/hpsmc/workflow.py -j 1 -n 10 -w ap -g \
 
 Script arguments from the above example:
 
-- start at job number 1
-- create 10 jobs (1-10)
-- create workflow called 'ap'
-- register the jobs in Ganga
-- set the work dir for the unpacked JSON files (a lot of JSON files will be dumped here!)
-- automatically unpack JSON files to work dir so that we can submit to Ganga
-- use 6 character padding for the job numbers in various filenames
-- use an A-prime gen script (uses hps-mc framework)
-- use job parameters (format for hps-mc jobs)
+1. start at job number 1
+2. create 10 jobs (1-10)
+3. create workflow called 'ap'
+4. register the jobs in Ganga
+5. set the work dir for the unpacked JSON files (a lot of JSON files will be dumped here!)
+6. automatically unpack JSON files to work dir so that we can submit to Ganga
+7. use 6 character padding for the job numbers in various filenames
+8. use an A-prime gen script (uses hps-mc framework)
+9. use job parameters (format for hps-mc jobs)
 
 In particular, the ‘-g’ switch activate the Ganga wrapper and ‘-u’ automatically unpacks all the job JSON files into the work dir so that they are ready for batch submission.
 
