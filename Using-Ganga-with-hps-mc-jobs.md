@@ -19,9 +19,9 @@ Script arguments from the above example:
 8. use an A-prime gen script (uses hps-mc framework)
 9. use job parameters (format for hps-mc jobs)
 
-In particular, the ‘-g’ switch activate the Ganga wrapper and ‘-u’ automatically unpacks all the job JSON files into the work dir so that they are ready for batch submission.
+In particular, the ‘-g’ switch activates automatic creation of Ganga jobs, and ‘-u’ automatically unpacks all the job JSON files into the work dir so that they are ready for immediate batch submission.
 
-All the batch job management can now be done with Ganga, which will manage all of the LSF jobs.
+All the batch job management is now done with Ganga, which will manage all of the LSF jobs.
 
 To use the Ganga, interface you need to have it installed in the Python installation you are using.
 
@@ -44,5 +44,7 @@ ganga> jobs.submit()
 Sophisticated job manipulation can now be performed using interactive Python commands or the Ganga shell commands.
 
 For example, see these (http://ganga.readthedocs.io/en/latest/UserGuide/JobManipulation.html)[docs] on how to select jobs by id, status, etc.
+
+Once the jobs are launched, they will be in the LSF system and you may still issue LSF commands like 'bsub' directly from your shell, and Ganga will automatically see the changes.
 
 Questions about this interface or simple usage of Ganga can be posted to the #software channel in the HPS Slack or emailed to the hps software mailing list (the bug tracker of this project is an okay place to post technical questions/comments as well).
