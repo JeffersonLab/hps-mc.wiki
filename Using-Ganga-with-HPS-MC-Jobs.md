@@ -98,7 +98,7 @@ etc.
 ## Resubmitting Failed Jobs
 
 ```
-jobs.select(status='failed').submit()
+jobs.select(status='failed').resubmit()
 ```
 
 Most of these examples were adapted from the [Job Manipulation section](http://ganga.readthedocs.io/en/latest/UserGuide/JobManipulation.html) of the official documentation.
