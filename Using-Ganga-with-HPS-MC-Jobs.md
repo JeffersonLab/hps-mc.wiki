@@ -37,7 +37,7 @@ You can setup a pre-installed python at SLAC using this command:
 
 Now, in a shell type ‘ganga’ which opens the special command shell.
 
-## Job Management
+## Basic Job Submission
 
 Type 'jobs' in this shell to see all the jobs in your Ganga repo and their statuses.
 
@@ -49,9 +49,59 @@ ganga> jobs.submit()
 
 Sophisticated job manipulation can now be performed using interactive Python commands or the Ganga shell commands.
 
-For example, see [these docs](http://ganga.readthedocs.io/en/latest/UserGuide/JobManipulation.html) on how to select jobs by id, status, etc.
-
 Once the jobs are launched, they will be in the LSF system and you may still issue LSF commands like 'bsub' directly from your shell, and Ganga will automatically see the changes.
+
+## Job Management
+
+All Ganga jobs are kept in a database which is by default located at `~/gangadir`.  This keeps track of all yours jobs and their statuses.
+
+Here are some common tasks you may execute in the Ganga shell.
+
+### Show All Jobs
+
+```
+jobs
+```
+
+### Show All Jobs by Status
+
+```
+jobs.select(status='new')
+```
+
+Status can be 'new', 'running', 'completed', 'submitted' or 'failed'.
+
+### Submit All Jobs by Status
+
+```
+jobs.select(status='new').submit()
+```
+
+### Submit a Subset of Jobs by ID
+
+You can submit a range of jobs using the built-in slice feature of Python lists.
+
+Suppose that you have ten jobs in total, then this command will submit the first 5.
+
+```
+jobs[0:5].submit()
+```
+
+This will submit the next 5 jobs.
+
+```
+jobs[5:10].submit()
+```
+
+etc.
+
+## Resubmitting Failed Jobs
+
+```
+jobs.select(status='failed').submit()
+```
+
+Most of these examples were adapted from the [Job Manipulation section](http://ganga.readthedocs.io/en/latest/UserGuide/JobManipulation.html) of the official documentation.
 
 ## Help!
 
