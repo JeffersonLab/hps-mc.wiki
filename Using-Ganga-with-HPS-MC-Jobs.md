@@ -95,6 +95,14 @@ jobs[5:10].submit()
 
 etc.
 
+## Looking at Job Output
+
+Show stdout of a single job.
+
+```
+jobs(10).peek('stdout')
+```
+
 ## Resubmitting Failed Jobs
 
 ```
