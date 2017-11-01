@@ -101,6 +101,12 @@ etc.
 jobs.select(status='failed').resubmit()
 ```
 
+## Kill All Jobs
+
+```
+jobs.kill()
+```
+
 Most of these examples were adapted from the [Job Manipulation section](http://ganga.readthedocs.io/en/latest/UserGuide/JobManipulation.html) of the official documentation.
 
 ## Help!
