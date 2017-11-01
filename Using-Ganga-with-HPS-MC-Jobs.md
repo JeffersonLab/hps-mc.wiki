@@ -1,5 +1,7 @@
 The hps-mc toolkit has a built-in interface to the Ganga job toolkit, which allows sophisticated management of batch jobs in multiple systems (LSF, PBS, Condor, etc).
 
+## Adding Jobs to Ganga
+
 hps-mc includes a workflow script for automatically adding jobs to Ganga.
 
 ```
@@ -23,6 +25,8 @@ In particular, the ‘-g’ switch activates automatic creation of Ganga jobs, a
 
 All the batch job management is now done with Ganga, which will manage all of the LSF jobs.
 
+## Using Ganga
+
 To use the Ganga, interface you need to have it installed in the Python installation you are using.
 
 You can setup a pre-installed python at SLAC using this command:
@@ -31,7 +35,9 @@ You can setup a pre-installed python at SLAC using this command:
 . /nfs/slac/g/hps/hps_soft/conda/setup.sh
 ```
 
-Now, in a shell type ‘ganga’ which opens the special command shell:
+Now, in a shell type ‘ganga’ which opens the special command shell.
+
+## Job Management
 
 Type 'jobs' in this shell to see all the jobs in your Ganga repo and their statuses.
 
@@ -46,5 +52,7 @@ Sophisticated job manipulation can now be performed using interactive Python com
 For example, see [these docs](http://ganga.readthedocs.io/en/latest/UserGuide/JobManipulation.html) on how to select jobs by id, status, etc.
 
 Once the jobs are launched, they will be in the LSF system and you may still issue LSF commands like 'bsub' directly from your shell, and Ganga will automatically see the changes.
+
+## Help!
 
 Questions about this interface or simple usage of Ganga can be posted to the #software channel in the HPS Slack or emailed to the hps software mailing list (the bug tracker of this project is an okay place to post technical questions/comments as well).
