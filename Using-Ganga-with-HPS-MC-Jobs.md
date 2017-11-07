@@ -21,7 +21,7 @@ Script arguments from the above example:
 8. use an A-prime gen script (uses hps-mc framework)
 9. use job parameters (format for hps-mc jobs)
 
-In particular, the ‘-g’ switch activates automatic creation of Ganga jobs, and ‘-u’ automatically unpacks all the job JSON files into the work dir so that they are ready for immediate batch submission.
+The `-g` switch activates automatic creation of Ganga jobs, and `-u` will automatically unpack all the job JSON files into the work directory so that they are ready for immediate batch submission to LSF.
 
 All the batch job management is now done with Ganga, which will manage all of the LSF jobs.
 
