@@ -93,6 +93,12 @@ This will submit the next 5 jobs.
 jobs[5:10].submit()
 ```
 
+Alternately, if there is a continuous range of jobs to submit, then a command like this can be used.
+
+```
+jobs.select(minid=10, maxid=20).submit()
+```
+
 etc.
 
 ## Looking at Job Output
