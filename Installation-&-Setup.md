@@ -69,7 +69,7 @@ HPSMC includes a number of tools in its repository which are built automatically
 These include the following:
 
 Package | Description | Location | Notes
---- | --- | --- 
+--- | --- | --- | ---
 EGS5 | event generator | generators/egs5 | |
 Madgraph4 | event generator | generators/madgraph4 | |
 Madgraph5 | event generator | generators/madgraph5 | |
