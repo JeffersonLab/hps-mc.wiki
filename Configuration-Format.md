@@ -57,9 +57,20 @@ For example, if you are using the `SLIC` component in your job script, then your
 
 ### SLIC
 
-Key | Description | Notes
---- | --- | ---
-slic_dir | SLIC installation directory | Should contain the file `bin/slic`
-hps_fieldmaps_dir | HPS fieldmap files | These need to be manually decompressed before running a job
-detector_dir | Detector directory | This should be the directory `detector-data/detectors` in your copy of hps-java
+Key | Description | Required | Notes
+--- | --- | --- | ---
+slic_dir | SLIC installation directory | yes | Should contain the file `bin/slic`
+hps_fieldmaps_dir | HPS fieldmap files | yes | These need to be manually decompressed before running a job
+detector_dir | Detector directory | yes | This should be the directory `detector-data/detectors` in your copy of hps-java
 
+### JobManager
+
+This is the hps-java `JobManager` class that is used to run lcsim XML steering files on LCIUO files.
+
+Key | Description | Required Notes
+--- | --- | --- | ---
+hps_java_bin_jar | Full path to executable jar | yes | Name of jar should have `-bin` in it
+java_args | Extra arguments to Java | no | Typically used to set memory limits, specify GC parameters, etc.
+conditions_url | URL of conditions database | no |
+conditions_user | Name of conditions database user | no |
+conditions_password | Password of conditions database user | no |
