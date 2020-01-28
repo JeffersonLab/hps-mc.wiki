@@ -6,22 +6,19 @@ This config file is automatically read from the following locations, in order:
 
 * `.hpsmc` in the user home directory
 * `.hpsmc` in the current directory (where the job is executing)
+* file specified by the `-c` argument to a job script.
 
-Additionally, a config can be specified by using the `-c` argument to a job script.
+Multiple config files can be read, and the later settings will override earlier ones.
 
-Multiple config files can be read, and the later settings will override earlier ones with the order being:
-
-1. `.hpsmc` from home directory 
-2. `.hpsmc` from current dir
-3. config file from command switch
-
-If all required configuration for the job is not present at runtime, then the job script will typically crash with an error message indicating which setting is missing.
+If all required configuration settings are not present, then the job script will typically crash with an error message indicating which setting is missing.
 
 ## Configuration File Format
 
+Configuration information is provided using the INI format with sections that contain keys and values.
+
 The easiest way to understand the configuration that should be provided is by looking at an example.
 
-This is the config file for my local HPSMC installation:
+This is the complete config for my local HPSMC installation:
 
 ```
 [SLIC]
@@ -49,7 +46,7 @@ mg4_dir=/work/slac/hps-mc/generators/madgraph4/src
 mg5_dir=/work/slac/hps-mc/generators/madgraph5/src
 ```
 
-Configuration is provided to each component with a header that matches the class name from the Python script.
+Configuration is provided to each component with a header that matches the class name from the Python script. (This may result in a slight amount of redundant information, as each component has its own separate section.)
 
 For example, if you are using the `SLIC` component in your job script, then your configuration should include a `[SLIC]` section with the required configuration settings.
 
@@ -71,6 +68,8 @@ slic_dir=/scratch/slic/install/
 hps_fieldmaps_dir=/scratch/hps-fieldmaps
 detector_dir=/scratch/hps-java/detector-data/detectors
 ```
+
+To run SLIC you will need local copies of the `hps-java` and `hps-fieldmaps` repositories. 
 
 ### JobManager
 
