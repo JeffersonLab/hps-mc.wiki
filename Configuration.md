@@ -146,3 +146,7 @@ mg5_dir=/scratch/hps-mc/generators/madgraph5/src
 ```
 
 It is important to note that the locations of the generator source codes is NOT contained in the HPSMC installation directory but within the directory which contains the locally cloned git repository.
+
+## Configuring Internal Tools
+
+HPSMC includes a number of tools that are built automatically and do not require manual configuration. However, you will need to make sure that the `bin` directory in the installation directory has been added to the path. This is done automatically by sourcing the environment script before running your jobs, e.g. `source hps-mc/install/bin/hps-mc-env.sh` in bash.
