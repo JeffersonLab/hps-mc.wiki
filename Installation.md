@@ -54,4 +54,12 @@ hps-java can be installed by following the [detailed installation instructions](
 
 More recent versions of LCIO cannot be used due to data incompatibilities. You should install [this tag](https://github.com/iLCSoft/LCIO/releases/tag/v02-07-05) and not the master or another version. Installation instructions can be found in the [LCIO documentation](http://lcio.desy.de/v02-07/doc/manual_html/manual.html#SECTION00030000000000000000). You may want to include the switches `-DINSTALL_DOC=OFF -DBUILD_ROOTDICT=OFF` when running CMake to disable building the ROOT interface and the generation of unneeded documentation.
 
+The fieldmap files need to be decompressed after cloning the [hps-fieldmaps github](https://github.com/jeffersonlab/hps-fieldmaps) repository using a command such as:
+
+```
+cd hps-fieldmaps; for f in $(ls *.tar.gz); do tar -zxvf $f; done
+```
+
+These packages are currently NOT verified in the installation step of HPSMC, so if they are not installed correctly you will typically only see errors when running job scripts.
+
 # Build Instructions
