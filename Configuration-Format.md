@@ -7,15 +7,15 @@ This config file is automatically read from the following locations, in order:
 * `.hpsmc` in the user home directory
 * `.hpsmc` in the current directory (where the job is executing)
 
-Additionally, a config can be specified by using the `-c` switch in a job script.
+Additionally, a config can be specified by using the `-c` argument to a job script.
 
-Multiple config files can be read and later settings will override earlier ones with the order being:
+Multiple config files can be read, and the later settings will override earlier ones with the order being:
 
-1. config from home directory
-2. config from current dir
-3. config from command switch
+1. `.hpsmc` from home directory 
+2. `.hpsmc` from current dir
+3. config file from command switch
 
-If all required configuration is not present, then the job script will typically crash with an error message indicating the setting that is missing.
+If all required configuration for the job is not present at runtime, then the job script will typically crash with an error message indicating which setting is missing.
 
 ## Configuration File Format
 
