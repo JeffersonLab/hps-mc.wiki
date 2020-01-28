@@ -86,7 +86,7 @@ Once you have verified that all the required tools and packages are installed, y
 cd hps-mc; mkdir build
 cd build; cmake .. -DCMAKE_INSTALL_PREFIX=/path/to/my/hps-mc/install
 make install
-``
+```
 
 The installation directory is a location of your choosing.
 
