@@ -63,3 +63,12 @@ cd hps-fieldmaps; for f in $(ls *.tar.gz); do tar -zxvf $f; done
 These packages are currently NOT verified in the installation step of HPSMC, so if they are not installed correctly you will typically only see errors when running job scripts.
 
 # Build Instructions
+
+Once you have verified that all the required tools and packages are installed, you can build HPSMC as follows:
+
+```
+cd hps-mc; mkdir build
+cd build; cmake .. -DCMAKE_INSTALL_PREFIX=/path/to/my/hps-mc/install
+``
+
+The installation directory is a location of your choosing.
