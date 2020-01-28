@@ -52,3 +52,5 @@ If SLIC is not present then refer to its [github page](https://github.com/slacla
 
 hps-java can be installed by following the [detailed installation instructions](https://confluence.slac.stanford.edu/display/hpsg/Installing+HPS+Java).
 
+More recent versions of LCIO cannot be used due to data incompatibilities. You should install [this tag](https://github.com/iLCSoft/LCIO/releases/tag/v02-07-05) and not the master or another version. Installation instructions can be found in the [LCIO documentation](http://lcio.desy.de/v02-07/doc/manual_html/manual.html#SECTION00030000000000000000). You may want to include the switches `-DINSTALL_DOC=OFF -DBUILD_ROOTDICT=OFF` when running CMake to disable building the ROOT interface and the generation of unneeded documentation.
+
