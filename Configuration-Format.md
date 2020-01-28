@@ -1,6 +1,6 @@
 ## Overview
 
-Programs used in HPSMC jobs need to be specified using a config file in the INI format which is read by the Python [configparser](https://docs.python.org/3/library/configparser.html) library. 
+Programs and other required resources that are used in HPSMC jobs need to be specified using a config file in the INI format which is read by the Python [configparser](https://docs.python.org/3/library/configparser.html) library. 
 
 This config file is automatically read from the following locations, in order:
 
