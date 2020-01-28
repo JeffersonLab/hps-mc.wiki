@@ -1,12 +1,12 @@
-# Prerequisites
+## Prerequisites
 
-## Overview
+### Overview
 
 HPSMC has a number of tools and external packages which are required for building and installing it. There are also a number of HPS-specific programs which must be pre-installed and specified via a config file. The details of these are described below.
 
 Linux is the only supported operating system.
 
-## Required Tools
+### Required Tools
 
 Building and installing HPSMC requires a number of tools.
 
@@ -37,7 +37,7 @@ It can be complicated to install Java using your package manager, so you may wan
 
 On a shared system, these tools should already be present. If not then contact your system administrator to have the missing ones installed.
 
-## External Packages
+### External Packages
 
 HPSMC provides wrapper scripts for all the tools used for event generation and simulation. These are no longer pre-built for you and must be installed or downloaded manually.
 
@@ -62,7 +62,7 @@ cd hps-fieldmaps; for f in $(ls *.tar.gz); do tar -zxvf $f; done
 
 These packages are currently NOT verified in the installation step of HPSMC, so if they are not installed correctly you will typically only see errors when running job scripts.
 
-# Build Instructions
+## Build Instructions
 
 Once you have verified that all the required tools and packages are installed, you can build HPSMC as follows:
 
