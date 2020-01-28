@@ -67,7 +67,7 @@ detector_dir | Detector directory | yes | This should be the directory `detector
 
 This is the hps-java `JobManager` class that is used to run lcsim XML steering files on LCIUO files.
 
-Key | Description | Required Notes
+Key | Description | Required | Notes
 --- | --- | --- | ---
 hps_java_bin_jar | Full path to executable jar | yes | Name of jar should have `-bin` in it
 java_args | Extra arguments to Java | no | Typically used to set memory limits, specify GC parameters, etc.
