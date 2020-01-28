@@ -42,7 +42,7 @@ On a shared system, these tools should already be present. If not then contact y
 HPSMC provides wrapper scripts for all the tools used for event generation and simulation. These are no longer pre-built for you and must be installed or downloaded manually.
 
 Package | Version | Repository | Notes
---- | --- | ---
+--- | --- | --- | ---
 SLIC | master | [SLIC github](https://github.com/slaclab/slic) | Any recent tag should also be fine |
 hps-java | | [hps-java github](https://github.com/jeffersonlab/hps-java)| The most recent snapshot is usually what you want |
 LCIO | 2.7.4 or 2.7.5 | | No other version of LCIO should be used |
