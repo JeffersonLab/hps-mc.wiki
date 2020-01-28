@@ -63,6 +63,15 @@ slic_dir | SLIC installation directory | yes | Should contain the file `bin/slic
 hps_fieldmaps_dir | HPS fieldmap files | yes | These need to be manually decompressed before running a job
 detector_dir | Detector directory | yes | This should be the directory `detector-data/detectors` in your copy of hps-java
 
+Example config:
+
+```
+[SLIC]
+slic_dir=/scratch/slic/install/
+hps_fieldmaps_dir=/scratch/hps-fieldmaps
+detector_dir=/scratch/hps-java/detector-data/detectors
+```
+
 ### JobManager
 
 This is the hps-java `JobManager` class that is used to run lcsim XML steering files on LCIUO files.
@@ -74,3 +83,67 @@ java_args | Extra arguments to Java | no | Typically used to set memory limits, 
 conditions_url | URL of conditions database | no |
 conditions_user | Name of conditions database user | no |
 conditions_password | Password of conditions database user | no |
+
+Example config:
+
+```
+[JobManager]
+hps_java_bin_jar=/home/myusername/.m2/repository/org/hps/hps-distribution/4.5-SNAPSHOT/hps-distribution-4.5-SNAPSHOT-bin.jar
+java_args=-Xmx1g -XX:+UseSerialGC -DdisableSvtAlignmentConstants
+conditions_url=jdbc:mysql://mysql-node03.slac.stanford.edu:3306/rd_hps_cond
+conditions_user=your_user_name
+conditions_password=your_password
+```
+
+The conditions information typically does not need to be provided unless you would like to use an alternative database location or your job needs to write to the database.
+
+### LCIO Java Tools
+
+Key | Description | Required | Notes
+--- | --- | --- | ---
+lcio_bin_jar | Full path to LCIO executable jar | yes | This should be present in the `target` dir of LCIO after building and installing it|
+
+Example config:
+
+```
+[LCIOCount]
+lcio_bin_jar=/scratch/lcio/target/lcio-2.7.4-SNAPSHOT-bin.jar
+```
+
+Each LCIO tool needs to be configured separately, which may result in some redundant configuration information.
+
+### LCIO C++ Tools
+
+Key | Description | Required | Notes
+--- | --- | --- | ---
+lcio_dir | Path to LCIO installation dir | yes | This should contain the file `bin/dumpevent`|
+
+```
+[LCIODumpEvent]
+lcio_dir=/scratch/lcio/install
+```
+
+### Event Generators
+
+The EGS5, Madgraph4 and Madgraph5 event generators are included but their locations still need to be specified in your config file. Each of these generators would have its own section in the config file (`[EGS5]`, `[MG5]`, etc.).
+
+Key | Description | Required | Notes
+--- | --- | --- | ---
+egs5_dir | EGS5 directory | yes | Contains the sub-dirs `config`, `data` and `src`
+mg4_dir | Madgraph4 directory | yes | This should actually be the directory `generators/madgraph4/src` in the hps-mc repo
+mg5_dir | Madgraph5 directory | yes | This should actually be the directory `generators/madgraph5/src` in the hps-mc repo
+
+Example config:
+
+```
+[EGS5]
+egs5_dir=/scratch/hps-mc/generators/egs5
+
+[MG4]
+mg4_dir=/scratch/hps-mc/generators/madgraph4/src
+
+[MG5]
+mg5_dir=/scratch/hps-mc/generators/madgraph5/src
+```
+
+It is important to note that the locations of the generator source codes is NOT contained in the HPSMC installation directory but within the directory which contains the locally cloned git repository.
