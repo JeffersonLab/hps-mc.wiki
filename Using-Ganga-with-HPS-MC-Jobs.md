@@ -1,3 +1,5 @@
+**DEPRECATED**
+
 The hps-mc toolkit has a built-in interface to the Ganga job toolkit, which allows sophisticated management of batch jobs in multiple systems (LSF, PBS, Condor, etc).
 
 ## Adding Jobs to Ganga
