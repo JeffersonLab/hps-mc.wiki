@@ -184,3 +184,72 @@ An example `job.json.tmpl` for this can look like this:
         ...
     }
     ```
+3. We can also use a text file with a list of input files, e.g. `input_file_list.txt`, to generate a `jobs.json` file. For example, `input_file_list.txt` might look something like this:
+    ```
+        /path/to/input/files/detector1/someName_1.stdhep
+        /path/to/input/files/detector1/someName_2.stdhep
+        /path/to/input/files/detector2/someName_3.stdhep
+    ```
+    Here, all input files are of the format `/path/to/input/files/detectorName/fileName_runNumber.stdhep` which we can use in our job template that will look something like this:
+    ```
+    {
+        {% set splitPath = input_files['data'][0].split('/') %}
+        {% set name_no_ext = splitPath[6].split('.')[0] %}
+        {% set run_number = name_no_ext.split('_')[1]|int %}
+        {% set detector = splitPath[5] %}
+
+        "input_files": {
+            "{{ input_files['data'][0] }}": "input.stdhep"
+        },
+        "output_files": {
+            "output_file.root": "{{ name_no_ext }}.root"
+        },
+        "output_dir": "output",
+        "detector": "{{ detector }}",
+        "run_number": {{ run_number }}
+    }
+    ```
+    We can then generate the jobs by running
+    ```
+    hps-mc-job-template -i <variable_name> <file_name> <n_reads> -j <job_start> <template_files> <output_file>
+    ```
+    which becomes
+    ```
+    hps-mc-job-template -i data input_file_list.txt 1 -j 1 job.json.tmpl jobs.json
+    ```
+    inour case. Finally, `jobs.json` then should read
+    ```
+    {
+        "input_files": {
+            "/path/to/input/files/someName_1.stdhep": "input.stdhep"
+        },
+        "output_files": {
+            "output_file.root": "someName_1.root"
+        },
+        "output_dir": "output",
+        "detector": "detector1",
+        "run_number": 1
+    },
+    {
+        "input_files": {
+            "/path/to/input/files/someName_2.stdhep": "input.stdhep"
+        },
+        "output_files": {
+            "output_file.root": "someName_2.root"
+        },
+        "output_dir": "output",
+        "detector": "detector1",
+        "run_number": 2
+    },
+    {
+        "input_files": {
+            "/path/to/input/files/someName_3.stdhep": "input.stdhep"
+        },
+        "output_files": {
+            "output_file.root": "someName_3.root"
+        },
+        "output_dir": "output",
+        "detector": "detector2",
+        "run_number": 3
+    }
+    ```
